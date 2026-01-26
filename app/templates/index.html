@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Photo Retrieval</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f8f9fa;
+            color: #212529;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 480px;
+            width: 100%;
+            padding: 0 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            padding: 48px 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 12px;
+        }
+        
+        p {
+            color: #6c757d;
+            font-size: 15px;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+        
+        a {
+            text-decoration: none;
+        }
+        
+        button { 
+            width: 100%;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            transition: all 0.2s;
+            background: white;
+            color: #212529;
+        }
+        
+        button:hover {
+            background: #f8f9fa;
+            border-color: #adb5bd;
+            transform: translateY(-1px);
+        }
+        
+        .button-group a:first-child button {
+            background: #212529;
+            color: white;
+            border-color: #212529;
+        }
+        
+        .button-group a:first-child button:hover {
+            background: #343a40;
+            border-color: #343a40;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Event Photo Retrieval</h1>
+            <p>Please log in or create an account to see your photos.</p>
+            
+            <div class="button-group">
+                <a href="/login"><button>Login</button></a>
+                <a href="/signup"><button>Sign Up</button></a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

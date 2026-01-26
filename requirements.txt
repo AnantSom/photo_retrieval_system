@@ -1,0 +1,7 @@
+flask
+flask-login
+flask-pymongo
+bcrypt
+face_recognition
+numpy
+opencv-python

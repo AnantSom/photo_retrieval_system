@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f8f9fa;
+            color: #212529;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: white;
+            border-bottom: 1px solid #dee2e6;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-content h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #212529;
+        }
+        
+        .user-info {
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+        
+        .logout-btn {
+            padding: 8px 20px;
+            background: #f8f9fa;
+            color: #495057;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .admin-panel {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            margin-bottom: 30px;
+        }
+        
+        .admin-panel h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #212529;
+        }
+        
+        .admin-panel form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .admin-panel input[type="file"] {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            flex: 1;
+        }
+        
+        .admin-panel button {
+            padding: 9px 20px;
+            background: #212529;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .admin-panel button:hover {
+            background: #343a40;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #212529;
+        }
+        
+        .gallery { 
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        
+        .img-card { 
+            cursor: pointer;
+            border-radius: 6px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #dee2e6;
+            transition: all 0.2s;
+        }
+        
+        .img-card:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: #adb5bd;
+        }
+        
+        .img-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .matched { 
+            border: 2px solid #212529;
+        }
+        
+        .matched::after {
+            content: 'Match';
+            display: block;
+            padding: 6px 12px;
+            background: #212529;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        
+        .no-results {
+            padding: 40px;
+            text-align: center;
+            color: #6c757d;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #dee2e6;
+            margin: 40px 0;
+        }
+        
+        #modal { 
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        #modal img { 
+            max-width: 90%;
+            max-height: 75vh;
+            border-radius: 4px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 36px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+        
+        .modal-close:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        #dlLink {
+            background: #212529;
+            color: white;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 14px;
+            margin-top: 20px;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+        
+        #dlLink:hover {
+            background: #343a40;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>Event Photo Gallery</h1>
+                    <div class="user-info">{{ current_user.username }} • {{ current_user.role|capitalize }}</div>
+                </div>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        {% if current_user.role == 'admin' %}
+        <div class="admin-panel">
+            <h3>Upload Photos</h3>
+            <form action="/admin/upload" method="POST" enctype="multipart/form-data">
+                <input type="file" name="event_images" multiple required>
+                <button type="submit">Upload Event Photos</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if current_user.role == 'user' %}
+        <div class="section">
+            <h3>Photos Found with Your Face</h3>
+            <div class="gallery">
+                {% for img in matched %}
+                    <div class="img-card matched" onclick="openFull('/event_photos/{{ img }}')">
+                        <img src="/event_photos/{{ img }}" alt="Matched photo">
+                    </div>
+                {% endfor %}
+            </div>
+            {% if not matched %}
+                <div class="no-results">No matches found yet.</div>
+            {% endif %}
+        </div>
+        <hr>
+        {% endif %}
+
+        <div class="section">
+            <h3>All Event Photos</h3>
+            <div class="gallery">
+                {% for p in all_photos %}
+                    <div class="img-card" onclick="openFull('/event_photos/{{ p.filename }}')">
+                        <img src="/event_photos/{{ p.filename }}" alt="Event photo">
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div id="modal">
+        <span class="modal-close" onclick="this.parentElement.style.display='none'">&times;</span>
+        <img id="mImg" alt="Full size photo">
+        <a id="dlLink" href="" download>Download Original Image</a>
+    </div>
+
+    <script>
+        function openFull(src) {
+            document.getElementById('modal').style.display='flex';
+            document.getElementById('mImg').src = src;
+            document.getElementById('dlLink').href = src;
+        }
+    </script>
+</body>
+</html>

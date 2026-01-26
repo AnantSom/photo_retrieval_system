@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+
+# Private Data (Do not upload people's faces)
+uploads/*
+data/event_photos/*
+data/encodings/*
+
+# OS files
+.DS_Store
+Thumbs.db
