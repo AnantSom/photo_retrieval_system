@@ -1,98 +1,96 @@
 # 📸 Intelligent Event Photo Retrieval System
 
-An AI-powered web application that allows attendees to instantly retrieve photos of themselves from large event galleries using facial recognition.
+An AI-powered web application that helps event attendees retrieve photos containing their face from an event gallery using facial recognition.
 
----
+## Features
 
-## 🌟 Key Features
+- **Dual-role access:** Separate Admin and User dashboards with session-based authentication.
+- **Automated indexing:** Admin uploads are scanned for faces; biometric encodings are stored in MongoDB for matching.
+- **Photo retrieval:** Users can view photos matched to their profile.
+- **Interactive gallery:** Modal previews, webcam capture, and download controls.
+- **Image and encoding storage:** The existing project documentation describes images as stored locally and numerical facial encodings as stored in the database.
 
-- **Dual-Role Access:** Dedicated Admin and User dashboards with session-based authentication.
-- **Automated Indexing:** Admin uploads are scanned for faces; biometric encodings are stored in MongoDB for fast matching.
-- **Smart Retrieval:** Users automatically see photos containing their face upon login.
-- **Interactive UI:** Professional gallery layout with modal previews, mirror-flip webcam capture, and direct download buttons.
-- **Privacy-Centric Design:** Images are stored locally; only numerical facial encodings are saved in the database.
+## Tech stack
 
----
+- **Backend:** Flask, Flask-Login, Flask-PyMongo
+- **Database:** MongoDB
+- **AI / ML:** `face_recognition` (dlib-based), NumPy
+- **Frontend:** HTML, CSS, JavaScript
+- **Password hashing:** Werkzeug
 
-## 🛠️ Tech Stack
+## Setup and installation
 
-- **Backend:** Flask, Flask-Login, Flask-PyMongo  
-- **Database:** MongoDB (NoSQL)  
-- **AI / ML:** `face_recognition` (dlib-based), `numpy`  
-- **Frontend:** HTML5, CSS3, JavaScript (Vanilla)  
-- **Security:** `werkzeug` (Bcrypt password hashing)
+### Prerequisites
 
----
+- Python 3.8 or later
+- MongoDB running locally or at a MongoDB URI configured for the application
+- C++ build tools required by the `face_recognition` dependency
 
-## 🚀 Setup & Installation
-
-### 1. Prerequisites
-
-- **Python 3.8+**
-- **MongoDB** (Ensure the service is running on `localhost:27017`)
-- **C++ Build Tools** (Required for installing `face_recognition`)
-
----
-
-### 2. Environment Setup
+### 1. Clone the repository
 
 ```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-cd YOUR_REPO_NAME
+git clone https://github.com/AnantSom/photo_retrieval_system.git
+cd photo_retrieval_system
+```
 
-# Create and activate a virtual environment
+### 2. Create and activate a virtual environment
+
+Windows PowerShell:
+
+```powershell
 python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
-# Activate (Windows)
-.\venv\Scripts\activate
-
-# Activate (Linux / macOS)
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
----
-
-## ▶️ 3. Running the Application
+Linux / macOS:
 
 ```bash
-# Navigate to the app directory
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Start the application
+
+The Flask application entry point is in the `app/` directory:
+
+```bash
 cd app
-
-# Run the server
 python app.py
+```
 
+## Usage overview
 
+### Admin
 
-📖 Usage Guide
+1. Register or sign in with an Admin account.
+2. Upload event images through the Admin dashboard.
+3. Allow the application to process and index the uploaded images.
 
-👨‍💼 Admin Flow
+### User
 
-Registration: Sign up as an Admin (profile photo optional).
+1. Register or sign in with a User account.
+2. Provide a profile photo using the webcam or file upload flow.
+3. View, preview, and download the matched event photos.
 
-Bulk Upload: Upload event images (.jpg, .png) from the Admin dashboard.
-
-Automated Processing: All detected faces are indexed and stored instantly.
-
-👤 User Flow
-
-Registration: Sign up as a User and upload a clear profile photo (Webcam or File upload).
-
-Instant Gallery: Upon login, your face is compared against the entire event database.
-
-View & Download: Click matched images to preview full-size and download them.
-
-
-
-## 📂 Project Structure
+## Repository structure
 
 ```text
+.
 ├── app/
-│   ├── templates/          # HTML files (Signup, Login, Dashboard, etc.)
-│   └── app.py              # Main Flask application logic
-├── data/
-│   └── event_photos/       # Storage for event images (Admin uploads)
-├── uploads/                # Storage for user profile photos
-├── requirements.txt        # Python dependencies
-└── README.md               # Project documentation
+│   ├── templates/
+│   ├── app.py
+│   └── cleanup.py
+├── requirements.txt
+├── reset_db.py
+└── README.md
+```
+
+## Privacy note
+
+This project processes face data to match users with event photos. Before using it with real attendees, obtain appropriate consent, restrict access to uploaded images and stored biometric data, and define a clear retention and deletion process. The README does not constitute a security or privacy audit of the implementation.
