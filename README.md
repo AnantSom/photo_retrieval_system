@@ -23,7 +23,7 @@ An AI-powered web application that helps event attendees retrieve photos contain
 ### Prerequisites
 
 - Python 3.8 or later
-- MongoDB running locally or at a MongoDB URI configured for the application
+- MongoDB running locally at `localhost:27017` (the connection address currently used by the application)
 - C++ build tools required by the `face_recognition` dependency
 
 ### 1. Clone the repository
